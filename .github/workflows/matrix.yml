@@ -1,0 +1,26 @@
+name: Matrix Workflow
+on:
+  push:
+    branches:
+      - main
+      - master
+jobs:
+  build:
+    continue-on-error: true
+    strategy:
+      matrix:
+        node-version: [14, 16, 18, 20]
+        operating-system: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.operating-system }}
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+          operating-system: ${{ matrix.operating-system }}
+      - name: Install dependencies
+        run: npm ci
+      - name: Build website
+        run: npm run build
