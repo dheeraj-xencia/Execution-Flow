@@ -1,13 +1,9 @@
 name: Reusable Deploy Workflow
 on: 
-  workflow_call:
-    inputs:
-      environment:
-        required: true
-        type: string
+  workflow_call
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Output Information
-        run: echo "Deploying to environment ${{ inputs.environment }}..."
+        run: echo "Deploying to environment..."
